@@ -1,0 +1,365 @@
+#####################################################################
+# Uji API SI Perpustakaan — untuk ekstensi VS Code "REST Client"
+# (pembuat: Huachao Mao). Tidak perlu akun.
+#
+# Cara pakai:
+#  1. Pastikan backend jalan:  php artisan serve
+#  2. Klik tulisan "Send Request" yang muncul di atas setiap request,
+#     URUT DARI ATAS KE BAWAH (token & id dari request sebelumnya
+#     dipakai otomatis oleh request berikutnya).
+#  3. Hasil muncul di panel kanan.
+#
+# Catatan: request "Tambah ..." hanya berhasil sekali karena email /
+# kode buku harus unik. Jika diulang, ganti email / kode bukunya.
+#####################################################################
+
+@api = http://127.0.0.1:8000/api
+
+
+### ================= 1. LOGIN ADMIN =================
+# @name loginAdmin
+POST {{api}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "admin@perpus.test",
+  "password": "password123"
+}
+
+
+### Profil admin (cek token)
+GET {{api}}/profil
+Accept: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.data.token}}
+
+
+### ================= 2. MASTER DATA (admin) =================
+# @name tambahKategori
+POST {{api}}/kategori
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.data.token}}
+
+{
+  "nama_kategori": "Novel"
+}
+
+
+### Tambah buku 1 (stok 2)
+# @name tambahBuku1
+POST {{api}}/buku
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.data.token}}
+
+{
+  "kode_buku": "BK-001",
+  "kategori_id": {{tambahKategori.response.body.$.data.id_kategori}},
+  "judul": "Laskar Pelangi",
+  "penulis": "Andrea Hirata",
+  "penerbit": "Bentang Pustaka",
+  "tahun_terbit": 2005,
+  "lokasi_rak": "A-01",
+  "stok": 2
+}
+
+
+### Tambah buku 2 (stok 1)
+# @name tambahBuku2
+POST {{api}}/buku
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.data.token}}
+
+{
+  "kode_buku": "BK-002",
+  "kategori_id": {{tambahKategori.response.body.$.data.id_kategori}},
+  "judul": "Bumi Manusia",
+  "penulis": "Pramoedya Ananta Toer",
+  "penerbit": "Hasta Mitra",
+  "tahun_terbit": 1980,
+  "lokasi_rak": "A-02",
+  "stok": 1
+}
+
+
+### Daftar buku (admin melihat stok fisik & tersedia)
+GET {{api}}/buku
+Accept: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.data.token}}
+
+
+### ================= 3. LOGIN PUSTAKAWAN & TAMBAH ANGGOTA =================
+# @name loginPustakawan
+POST {{api}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "pustakawan@perpus.test",
+  "password": "password123"
+}
+
+
+### Tambah anggota (sekaligus membuat akun login anggota)
+# @name tambahAnggota
+POST {{api}}/anggota
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+{
+  "nama": "Andi Pratama",
+  "email": "andi@mail.test",
+  "password": "rahasia123",
+  "alamat": "Surakarta",
+  "no_hp": "081234567890"
+}
+
+
+### ================= 4. ANGGOTA: KATALOG & PENGAJUAN =================
+# @name loginAnggota
+POST {{api}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "andi@mail.test",
+  "password": "rahasia123"
+}
+
+
+### Katalog (cari judul)
+GET {{api}}/katalog?q=laskar
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Ajukan peminjaman 2 buku -> status menunggu_konfirmasi, stok tersedia berkurang
+# @name ajukan
+POST {{api}}/pengajuan
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+{
+  "buku_ids": [
+    {{tambahBuku1.response.body.$.data.id_buku}},
+    {{tambahBuku2.response.body.$.data.id_buku}}
+  ]
+}
+
+
+### Coba ajukan buku 2 lagi -> harus DITOLAK (sudah diajukan / stok habis)
+POST {{api}}/pengajuan
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+{
+  "buku_ids": [{{tambahBuku2.response.body.$.data.id_buku}}]
+}
+
+
+### Riwayat anggota (hanya data pribadi)
+GET {{api}}/peminjaman
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Katalog diurutkan dari buku terbaru (urut=judul untuk A-Z)
+GET {{api}}/katalog?urut=terbaru
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Simpan buku 1 ke Favorit (aman diulang)
+POST {{api}}/favorit/{{tambahBuku1.response.body.$.data.id_buku}}
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Daftar Favorit anggota
+GET {{api}}/favorit
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Hapus buku 1 dari Favorit
+DELETE {{api}}/favorit/{{tambahBuku1.response.body.$.data.id_buku}}
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### ================= 5. PUSTAKAWAN: KONFIRMASI =================
+### Daftar pengajuan menunggu (terlama dulu)
+GET {{api}}/peminjaman?status=menunggu_konfirmasi&urut=terlama
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Setujui pengajuan -> status dipinjam, jatuh tempo +7 hari, stok fisik berkurang
+POST {{api}}/peminjaman/{{ajukan.response.body.$.data.id_peminjaman}}/setujui
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### (Alternatif) Tolak pengajuan — jalankan INI atau setujui, bukan keduanya
+POST {{api}}/peminjaman/{{ajukan.response.body.$.data.id_peminjaman}}/tolak
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+{
+  "alasan_penolakan": "Buku sedang diperbaiki"
+}
+
+
+### ================= 6. PUSTAKAWAN: PENGEMBALIAN & DENDA =================
+### Pratinjau denda sebelum dikembalikan
+# Untuk mencoba denda: di phpMyAdmin ubah peminjaman.tanggal_jatuh_tempo
+# menjadi beberapa hari lalu, lalu jalankan request ini lagi.
+GET {{api}}/peminjaman/{{ajukan.response.body.$.data.id_peminjaman}}/cek-pengembalian
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Proses pengembalian (bayar_denda false -> denda dicatat belum lunas)
+# @name kembalikan
+POST {{api}}/peminjaman/{{ajukan.response.body.$.data.id_peminjaman}}/kembalikan
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+{
+  "bayar_denda": false
+}
+
+
+### Daftar denda belum lunas
+GET {{api}}/denda?status_denda=belum_lunas
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Lunasi denda (hanya berhasil jika pengembalian tadi terlambat)
+POST {{api}}/denda/{{kembalikan.response.body.$.data.peminjaman.pengembalian.id_pengembalian}}/lunasi
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### ================= 7. DASHBOARD & LAPORAN =================
+GET {{api}}/dashboard
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Laporan peminjaman bulan ini (pustakawan boleh)
+GET {{api}}/laporan/peminjaman
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Laporan stok — pustakawan harus DITOLAK (403)
+GET {{api}}/laporan/stok
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Laporan stok — admin boleh
+GET {{api}}/laporan/stok
+Accept: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.data.token}}
+
+
+### Buku terpopuler (admin)
+GET {{api}}/laporan/buku-terpopuler
+Accept: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.data.token}}
+
+
+### ================= 8. HAK AKSES =================
+### Anggota buka dashboard -> harus 403
+GET {{api}}/dashboard
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Tanpa token -> harus 401
+GET {{api}}/profil
+Accept: application/json
+
+
+### ================= 9. FITUR AKADEMIA (jalankan patch_akademia.sql dulu) =================
+### Ajukan lagi (anggota) -> dipakai alur siap diambil
+# @name ajukanAk
+POST {{api}}/pengajuan
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+{ "buku_ids": [{{tambahBuku1.response.body.$.data.id_buku}}] }
+
+
+### Setujui -> status siap_diambil + batas_ambil, anggota dapat notifikasi
+POST {{api}}/peminjaman/{{ajukanAk.response.body.$.data.id_peminjaman}}/setujui
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Scan QR / ketik kode di meja layanan
+GET {{api}}/peminjaman/kode/{{ajukanAk.response.body.$.data.kode_pinjam}}
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Serahkan buku -> dipinjam (kirim 2x: yang kedua harus 422, QR sekali pakai)
+POST {{api}}/peminjaman/{{ajukanAk.response.body.$.data.id_peminjaman}}/serahkan
+Accept: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+
+### Notifikasi anggota
+GET {{api}}/notifikasi
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Tandai semua notifikasi dibaca
+POST {{api}}/notifikasi/baca-semua
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Ulasan sebelum mengembalikan -> harus 403
+POST {{api}}/katalog/{{tambahBuku1.response.body.$.data.id_buku}}/ulasan
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+{ "bintang": 5, "komentar": "Bagus sekali" }
+
+
+### Kembalikan (pustakawan), lalu kirim ulang ulasan di atas -> 201
+POST {{api}}/peminjaman/{{ajukanAk.response.body.$.data.id_peminjaman}}/kembalikan
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+{ "bayar_denda": true }
+
+
+### Ringkasan rating & daftar ulasan
+GET {{api}}/katalog/{{tambahBuku1.response.body.$.data.id_buku}}/ulasan
+Accept: application/json
+Authorization: Bearer {{loginAnggota.response.body.$.data.token}}
+
+
+### Pinjam langsung di meja (anggota_id dari profil anggota)
+POST {{api}}/peminjaman-langsung
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{loginPustakawan.response.body.$.data.token}}
+
+{ "anggota_id": 1, "buku_ids": [{{tambahBuku1.response.body.$.data.id_buku}}] }

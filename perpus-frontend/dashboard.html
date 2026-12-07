@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Dashboard — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/akademia.css">
+</head>
+<body data-halaman="dashboard" data-akses="petugas">
+<div class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main id="konten" class="konten">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Dashboard</h1>
+        <p id="tanggal-hari-ini"></p>
+      </div>
+    </div>
+
+    <div class="grid-statistik" id="statistik"></div>
+
+    <section class="bagian">
+      <div class="bagian-kepala">
+        <h2>Pengajuan Terlama</h2>
+        <a href="pengajuan.html" id="tautan-pengajuan">Lihat semua pengajuan</a>
+      </div>
+      <div id="pengajuan"></div>
+    </section>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

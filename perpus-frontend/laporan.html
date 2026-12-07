@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Laporan — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/akademia.css">
+</head>
+<body data-halaman="laporan" data-akses="petugas">
+<div class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main id="konten" class="konten">
+    <div class="kepala-halaman no-print">
+      <div>
+        <h1>Laporan</h1>
+        <p>Pilih jenis laporan dan periode, lalu tekan Cetak untuk mencetak atau menyimpan sebagai PDF.</p>
+      </div>
+      <div class="kepala-aksi"><button type="button" class="btn btn-utama" id="cetak">Cetak</button></div>
+    </div>
+
+    <div class="chip-baris no-print" id="tab" role="tablist" aria-label="Jenis laporan" style="margin-bottom:14px"></div>
+    <form class="filter-baris no-print" id="filter"></form>
+
+    <div class="judul-cetak" id="judul-cetak"></div>
+    <div id="ringkasan"></div>
+    <div id="isi-laporan"></div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/laporan.js"></script>
+</body>
+</html>

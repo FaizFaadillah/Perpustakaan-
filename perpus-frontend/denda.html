@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Denda — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/akademia.css">
+</head>
+<body data-halaman="denda" data-akses="pustakawan">
+<div class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main id="konten" class="konten">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Denda</h1>
+        <p>Denda = hari terlambat × jumlah buku × Rp1.000. Anggota dengan denda belum lunas tidak dapat mengajukan peminjaman.</p>
+      </div>
+    </div>
+    <div class="alert alert-biru" id="total" style="margin-bottom:14px" hidden></div>
+    <div class="chip-baris" id="tab" role="group" aria-label="Status denda" style="margin-bottom:14px"></div>
+    <div class="filter-baris">
+      <label class="cari">
+        <span class="sr-only">Cari denda</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Cari kode pinjam, nama, atau nomor anggota">
+      </label>
+    </div>
+    <div id="daftar"></div>
+    <div id="halaman"></div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/denda.js"></script>
+</body>
+</html>

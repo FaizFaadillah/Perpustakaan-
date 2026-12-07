@@ -1,0 +1,14 @@
+# Bahan laporan & desain (tidak ikut di repo kode)
+/storyboard-template/
+/UIUX/
+/laporan-gambar/
+/*.docx
+/*.pdf
+
+# File sementara Word & log
+~$*
+*.log
+
+# Sistem operasi
+Thumbs.db
+.DS_Store

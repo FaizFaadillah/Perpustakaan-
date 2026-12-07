@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Bukti Peminjaman — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/akademia.css">
+</head>
+<body data-halaman="pinjaman" data-akses="semua">
+<div class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main id="konten" class="konten">
+    <nav class="remah no-print" aria-label="Lokasi halaman"><a href="pinjaman.html?tab=siap_diambil">Pinjaman</a><span>/</span><strong>Bukti Peminjaman</strong></nav>
+    <div id="bukti" class="bukti-wadah"></div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/bukti.js"></script>
+</body>
+</html>

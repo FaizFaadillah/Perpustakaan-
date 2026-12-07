@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Pinjaman — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/akademia.css">
+</head>
+<body data-halaman="pinjaman" data-akses="anggota">
+<div class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main id="konten" class="konten">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Pinjaman</h1>
+        <p>Masa pinjam 7 hari, bisa diperpanjang 1× (+7 hari). Denda Rp1.000 per hari per buku jika terlambat.</p>
+      </div>
+    </div>
+    <div class="chip-baris" id="tab" role="tablist" aria-label="Status transaksi" style="margin-bottom:18px"></div>
+    <div id="daftar" role="tabpanel"></div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pinjaman.js"></script>
+</body>
+</html>

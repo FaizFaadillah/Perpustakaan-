@@ -1,0 +1,1564 @@
+{
+  "info": {
+    "_postman_id": "3503095d-5ceb-4791-a895-cbb428fea336",
+    "name": "SI Perpustakaan API",
+    "description": "Koleksi request backend SI Perpustakaan. Jalankan salah satu request Login terlebih dahulu; token otomatis tersimpan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Autentikasi",
+      "item": [
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@perpus.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('token', j.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Pustakawan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pustakawan@perpus.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('token', j.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Anggota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"andi@mail.test\",\n  \"password\": \"rahasia123\"\n}"
+            },
+            "description": "Buat anggota dulu lewat 'Tambah Anggota'.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('token', j.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Profil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profil"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profil/password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profil",
+                "password"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password_lama\": \"password123\",\n  \"password_baru\": \"passwordbaru1\",\n  \"password_baru_confirmation\": \"passwordbaru1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Master Data (admin/pustakawan)",
+      "item": [
+        {
+          "name": "Tambah Kategori",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kategori",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kategori"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_kategori\": \"Novel\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('id_kategori', j.data.id_kategori);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Daftar Kategori",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kategori",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kategori"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah Kategori",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kategori/{{id_kategori}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kategori",
+                "{{id_kategori}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_kategori\": \"Novel Indonesia\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Hapus Kategori",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kategori/{{id_kategori}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kategori",
+                "{{id_kategori}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Buku",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buku",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buku"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode_buku\": \"BK-001\",\n  \"kategori_id\": \"{{id_kategori}}\",\n  \"judul\": \"Laskar Pelangi\",\n  \"penulis\": \"Andrea Hirata\",\n  \"penerbit\": \"Bentang\",\n  \"tahun_terbit\": 2005,\n  \"lokasi_rak\": \"A-01\",\n  \"stok\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('id_buku', j.data.id_buku);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Daftar Buku",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buku?q=&kategori_id=&status=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buku"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "kategori_id",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Buku",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buku/{{id_buku}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buku",
+                "{{id_buku}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah Buku",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buku/{{id_buku}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buku",
+                "{{id_buku}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode_buku\": \"BK-001\",\n  \"kategori_id\": \"{{id_kategori}}\",\n  \"judul\": \"Laskar Pelangi\",\n  \"penulis\": \"Andrea Hirata\",\n  \"penerbit\": \"Bentang\",\n  \"tahun_terbit\": 2005,\n  \"lokasi_rak\": \"A-02\",\n  \"stok_fisik\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Nonaktifkan / Aktifkan Buku",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buku/{{id_buku}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buku",
+                "{{id_buku}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"nonaktif\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Hapus Buku",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buku/{{id_buku}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buku",
+                "{{id_buku}}"
+              ]
+            },
+            "description": "Buku yang punya riwayat transaksi otomatis dinonaktifkan (BR-09)."
+          }
+        },
+        {
+          "name": "Tambah Anggota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/anggota",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "anggota"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Andi\",\n  \"email\": \"andi@mail.test\",\n  \"password\": \"rahasia123\",\n  \"alamat\": \"Surakarta\",\n  \"no_hp\": \"081234567890\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('id_anggota', j.data.id_anggota);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Daftar Anggota",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/anggota?q=&status=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "anggota"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Anggota",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/anggota/{{id_anggota}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "anggota",
+                "{{id_anggota}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah Anggota",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/anggota/{{id_anggota}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "anggota",
+                "{{id_anggota}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Andi\",\n  \"email\": \"andi@mail.test\",\n  \"nomor_anggota\": \"AGT20260001\",\n  \"alamat\": \"Surakarta\",\n  \"no_hp\": \"081234567890\",\n  \"status\": \"aktif\",\n  \"password\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Hapus Anggota",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/anggota/{{id_anggota}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "anggota",
+                "{{id_anggota}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Katalog & Pengajuan (anggota)",
+      "item": [
+        {
+          "name": "Katalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/katalog?q=&kategori_id=&tersedia=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "katalog"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "kategori_id",
+                  "value": ""
+                },
+                {
+                  "key": "tersedia",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Buku Katalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/katalog/{{id_buku}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "katalog",
+                "{{id_buku}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ajukan Peminjaman",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pengajuan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pengajuan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"buku_ids\": [\n    \"{{id_buku}}\"\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('id_peminjaman', j.data.id_peminjaman);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Batalkan Pengajuan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman/{{id_peminjaman}}/batalkan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman",
+                "{{id_peminjaman}}",
+                "batalkan"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Perpanjang",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman/{{id_peminjaman}}/perpanjang",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman",
+                "{{id_peminjaman}}",
+                "perpanjang"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Riwayat (semua peran)",
+      "item": [
+        {
+          "name": "Riwayat / Daftar Peminjaman",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman?status=&q=&dari=&sampai=&terlambat=&urut=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "dari",
+                  "value": ""
+                },
+                {
+                  "key": "sampai",
+                  "value": ""
+                },
+                {
+                  "key": "terlambat",
+                  "value": ""
+                },
+                {
+                  "key": "urut",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar Pengajuan Menunggu",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman?status=menunggu_konfirmasi&urut=terlama",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "menunggu_konfirmasi"
+                },
+                {
+                  "key": "urut",
+                  "value": "terlama"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Peminjaman Aktif",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman?status=dipinjam",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "dipinjam"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail / Bukti Peminjaman",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman/{{id_peminjaman}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman",
+                "{{id_peminjaman}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Konfirmasi & Pengembalian (pustakawan)",
+      "item": [
+        {
+          "name": "Setujui Pengajuan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman/{{id_peminjaman}}/setujui",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman",
+                "{{id_peminjaman}}",
+                "setujui"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tolak Pengajuan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman/{{id_peminjaman}}/tolak",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman",
+                "{{id_peminjaman}}",
+                "tolak"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alasan_penolakan\": \"Buku sedang diperbaiki\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cek Denda Sebelum Kembali",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman/{{id_peminjaman}}/cek-pengembalian",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman",
+                "{{id_peminjaman}}",
+                "cek-pengembalian"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Proses Pengembalian",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peminjaman/{{id_peminjaman}}/kembalikan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peminjaman",
+                "{{id_peminjaman}}",
+                "kembalikan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bayar_denda\": false\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status && j.data.peminjaman.pengembalian) pm.collectionVariables.set('id_pengembalian', j.data.peminjaman.pengembalian.id_pengembalian);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Daftar Denda",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/denda?status_denda=belum_lunas&q=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "denda"
+              ],
+              "query": [
+                {
+                  "key": "status_denda",
+                  "value": "belum_lunas"
+                },
+                {
+                  "key": "q",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lunasi Denda",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/denda/{{id_pengembalian}}/lunasi",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "denda",
+                "{{id_pengembalian}}",
+                "lunasi"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Dashboard & Laporan",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dashboard"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Laporan Peminjaman",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/laporan/peminjaman?dari=&sampai=&status=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "laporan",
+                "peminjaman"
+              ],
+              "query": [
+                {
+                  "key": "dari",
+                  "value": ""
+                },
+                {
+                  "key": "sampai",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Laporan Denda",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/laporan/denda?dari=&sampai=&status_denda=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "laporan",
+                "denda"
+              ],
+              "query": [
+                {
+                  "key": "dari",
+                  "value": ""
+                },
+                {
+                  "key": "sampai",
+                  "value": ""
+                },
+                {
+                  "key": "status_denda",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Laporan Stok (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/laporan/stok",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "laporan",
+                "stok"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buku Terpopuler (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/laporan/buku-terpopuler?limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "laporan",
+                "buku-terpopuler"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Pengguna (admin)",
+      "item": [
+        {
+          "name": "Daftar Pengguna",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pengguna?q=&peran=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pengguna"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "peran",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Pustakawan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pengguna",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pengguna"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Pustakawan Dua\",\n  \"email\": \"pustakawan2@perpus.test\",\n  \"password\": \"password123\",\n  \"peran\": \"pustakawan\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.status) pm.collectionVariables.set('id_pengguna', j.data.id_pengguna);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah Pengguna",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pengguna/{{id_pengguna}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pengguna",
+                "{{id_pengguna}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Pustakawan Dua\",\n  \"email\": \"pustakawan2@perpus.test\",\n  \"peran\": \"pustakawan\",\n  \"password\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Hapus Pengguna",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pengguna/{{id_pengguna}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pengguna",
+                "{{id_pengguna}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "id_kategori",
+      "value": "1"
+    },
+    {
+      "key": "id_buku",
+      "value": "1"
+    },
+    {
+      "key": "id_anggota",
+      "value": "1"
+    },
+    {
+      "key": "id_peminjaman",
+      "value": "1"
+    },
+    {
+      "key": "id_pengembalian",
+      "value": "1"
+    },
+    {
+      "key": "id_pengguna",
+      "value": "3"
+    }
+  ]
+}

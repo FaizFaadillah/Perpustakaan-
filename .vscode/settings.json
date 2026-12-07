@@ -1,0 +1,15 @@
+{
+  // Live Server: sajikan folder frontend saja -> http://127.0.0.1:5500/login.html
+  "liveServer.settings.root": "/perpus-frontend",
+  // Laravel menulis file cache/log/session setiap request (mis. saat login).
+  // Tanpa ini Live Server me-reload halaman di tengah proses login.
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.ts",
+    "perpustakaan-api/**",
+    "database/**",
+    "UIUX/**"
+  ]
+}

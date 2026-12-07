@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Profil — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/akademia.css">
+</head>
+<body data-halaman="profil" data-akses="semua">
+<div class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main id="konten" class="konten">
+    <h1 class="sr-only">Profil</h1>
+    <section class="pf-kepala" id="pf-kepala" aria-label="Identitas"></section>
+
+    <nav class="tab-garis" role="tablist" aria-label="Bagian profil">
+      <a href="#ringkasan" role="tab" id="tab-ringkasan" class="aktif" aria-selected="true">Ringkasan</a>
+      <a href="#keamanan" role="tab" id="tab-keamanan" aria-selected="false">Keamanan</a>
+    </nav>
+
+    <div id="panel-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan"></div>
+
+    <div id="panel-keamanan" role="tabpanel" aria-labelledby="tab-keamanan" hidden>
+      <div class="pf-grid">
+        <section class="kartu" aria-labelledby="judul-password">
+          <h2 class="kartu-judul" id="judul-password">Ubah Password</h2>
+          <div class="alert alert-merah" id="pesan" role="alert" hidden style="margin-bottom:12px"></div>
+          <form id="form-password" novalidate>
+            <div class="field">
+              <label for="password_lama">Password lama</label>
+              <input id="password_lama" type="password" autocomplete="current-password" aria-describedby="err-password_lama">
+              <p class="field-error" id="err-password_lama"></p>
+            </div>
+            <div class="field">
+              <label for="password_baru">Password baru</label>
+              <input id="password_baru" type="password" autocomplete="new-password" aria-describedby="err-password_baru kekuatan-teks">
+              <div class="kekuatan" aria-hidden="true"><span class="jalur"><span class="isi" id="kekuatan-isi" style="width:0"></span></span></div>
+              <p class="field-bantuan" id="kekuatan-teks">Minimal 8 karakter dan berbeda dari password lama.</p>
+              <p class="field-error" id="err-password_baru"></p>
+            </div>
+            <div class="field">
+              <label for="password_baru_confirmation">Konfirmasi password</label>
+              <input id="password_baru_confirmation" type="password" autocomplete="new-password" aria-describedby="err-password_baru_confirmation">
+              <p class="field-error" id="err-password_baru_confirmation"></p>
+            </div>
+            <button type="submit" class="btn btn-utama" id="simpan">Simpan Password</button>
+          </form>
+        </section>
+        <aside class="pf-samping">
+          <section class="kartu">
+            <h2 class="kartu-judul">Sesi login</h2>
+            <p class="kecil" style="margin-bottom:12px">Setelah password diganti, semua perangkat lain otomatis keluar. Perangkat ini tetap masuk.</p>
+            <div class="perangkat"><span class="notif-ikon biru" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><div><strong>Perangkat ini</strong><span class="kecil" id="info-perangkat"></span></div><span class="badge badge-hijau">Aktif</span></div>
+          </section>
+          <section class="kartu">
+            <h2 class="kartu-judul">Keluar</h2>
+            <p class="kecil" style="margin-bottom:12px">Akhiri sesi di perangkat ini.</p>
+            <button type="button" class="btn btn-bahaya-garis btn-blok" id="tombol-keluar">Keluar dari akun</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/profil.js"></script>
+</body>
+</html>

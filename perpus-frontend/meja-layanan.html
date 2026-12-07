@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Meja Layanan — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/akademia.css">
+</head>
+<body data-halaman="meja-layanan" data-akses="pustakawan">
+<div class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main id="konten" class="konten">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Meja Layanan</h1>
+        <p>Scan bukti QR anggota lalu serahkan buku, atau catat peminjaman langsung untuk anggota yang datang tanpa pengajuan.</p>
+      </div>
+    </div>
+
+    <nav class="tab-garis" role="tablist" aria-label="Layanan">
+      <a href="#serahkan" role="tab" id="tab-serahkan" class="aktif" aria-selected="true">Scan &amp; Serahkan</a>
+      <a href="#langsung" role="tab" id="tab-langsung" aria-selected="false">Pinjam Langsung</a>
+    </nav>
+
+    <!-- SCAN & SERAHKAN -->
+    <section id="panel-serahkan" role="tabpanel" aria-labelledby="tab-serahkan">
+      <div class="kotak-scan">
+        <span class="scan-ikon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span>
+        <form class="scan-isi" id="form-kode" autocomplete="off">
+          <strong>Scan QR pada bukti peminjaman anggota</strong>
+          <div class="scan-baris">
+            <label class="cari">
+              <span class="sr-only">Kode pinjam</span>
+              <input id="kode" type="text" placeholder="Ketik kode, mis. PJ-261206-7KQ2 (scanner USB juga bisa)" spellcheck="false" autocapitalize="characters">
+            </label>
+            <button type="submit" class="btn btn-utama" id="tombol-cari">Cari</button>
+            <button type="button" class="btn btn-garis" id="tombol-kamera" aria-pressed="false"></button>
+          </div>
+          <span class="kecil">Kamera memerlukan izin browser. Bila tidak ada kamera, ketik kode yang tertera di bawah QR.</span>
+        </form>
+      </div>
+      <div id="kamera-wadah" class="kamera-wadah" hidden>
+        <div id="pembaca"></div>
+        <p class="kecil" id="status-kamera" aria-live="polite"></p>
+      </div>
+      <div id="hasil" aria-live="polite"></div>
+    </section>
+
+    <!-- PINJAM LANGSUNG -->
+    <section id="panel-langsung" role="tabpanel" aria-labelledby="tab-langsung" hidden>
+      <div class="pl-grid">
+        <div class="kartu">
+          <h2 class="kartu-judul">1. Pilih anggota</h2>
+          <label class="cari"><span class="sr-only">Cari anggota</span>
+            <input id="cari-anggota" type="search" placeholder="Nama atau nomor anggota"></label>
+          <div id="daftar-anggota" class="pl-daftar"></div>
+          <h2 class="kartu-judul" style="margin-top:18px">2. Pilih buku (maks. 3, stok tersedia)</h2>
+          <label class="cari"><span class="sr-only">Cari buku</span>
+            <input id="cari-buku" type="search" placeholder="Judul atau penulis"></label>
+          <div id="daftar-buku" class="pl-daftar"></div>
+        </div>
+        <aside class="kartu pl-ringkas" aria-labelledby="judul-ringkas">
+          <h2 class="kartu-judul" id="judul-ringkas">Ringkasan</h2>
+          <div id="ringkas"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/transaksi.js"></script>
+<script src="js/meja-layanan.js"></script>
+</body>
+</html>
